@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will you forgive me? ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #main-content {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        .gif-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .gif-container img {
+            width: 80%;
+            max-width: 250px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            min-height: 150px; /* ადგილი გაზრდილი ღილაკისთვის */
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        #success-screen {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-msg h1 {
+            color: #ff4d6d;
+            font-size: 2.2rem;
+        }
+
+        /* მობილურისთვის ზომების ოპტიმიზაცია */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            button { padding: 12px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <h1 id="questionText">Will you forgive me? 🥺</h1>
+        
+        <div class="gif-container">
+            <img id="display-gif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4bm9oZ3R3ejRxcW9qZzR3eXNqZzR3eXNqZzR3eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Sad cat">
+        </div>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="growYes()">No</button>
+        </div>
+    </div>
+
+    <div id="success-screen">
+        <div class="success-msg">
+            <h1>Yay! I love you! ❤️✨</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZueGZ4bm9oZ3R3ejRxcW9qZzR3eXNqZzR3eXNqZzR3eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiMKdJ/giphy.gif" width="250">
+        </div>
+    </div>
+
+    <script>
+        let yesScale = 1;
+        let noClickCount = 0;
+
+        const phrases = [
+            "No",
+            "Are you sure?",
+            "Really sure??",
+            "Think again!",
+            "Last chance!",
+            "Surely not?",
+            "You're breaking my heart ;(",
+            "I'm gonna cry...",
+            "Just click Yes!",
+            "PLEASEEE"
+        ];
+
+        function growYes() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            
+            // ზრდის იეს ღილაკს
+            yesScale += 0.4;
+            yesBtn.style.transform = `scale(${yesScale})`;
+            
+            // ცვლის "არა" ღილაკის ტექსტს
+            if (noClickCount < phrases.length - 1) {
+                noClickCount++;
+            }
+            noBtn.innerText = phrases[noClickCount];
+
+            // ოდნავ დაბლა წევს "არა" ღილაკს, რომ "იეს"-მა არ დაფაროს მაშინვე
+            noBtn.style.marginTop = (noClickCount * 10) + "px";
+        }
+
+        function celebrate() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+            
+            // ტელეფონმა რომ ვიბრაცია გააკეთოს (თუ მხარდაჭერა აქვს)
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+        }
+    </script>
+</body>
+</html>
